@@ -1,0 +1,139 @@
+.section {
+  padding: 5rem 1.2rem;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.headingWrap {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.headingWrap h2 {
+  margin: 0 0 0.5rem;
+  color: var(--color-accent);
+  font-size: var(--font-size-h2);
+}
+
+.headingWrap p {
+  margin: 0 auto;
+  max-width: 750px;
+  color: var(--color-text-secondary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 1rem;
+}
+
+.controls,
+.output {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(14, 22, 38, 0.92), rgba(8, 12, 21, 0.92));
+  box-shadow: var(--shadow-sm);
+  padding: 1rem;
+}
+
+.controlGroup + .controlGroup {
+  margin-top: 0.9rem;
+}
+
+.controlGroup h3 {
+  margin: 0 0 0.45rem;
+  color: #dceeff;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.controlRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.option {
+  border: 1px solid rgba(145, 182, 236, 0.32);
+  background: rgba(8, 13, 24, 0.8);
+  color: #a9c2e7;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.66rem;
+  transition: all var(--transition-fast);
+}
+
+.optionActive {
+  color: #04131b;
+  border-color: transparent;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
+}
+
+.score {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid rgba(145, 182, 236, 0.2);
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.6rem;
+}
+
+.score span {
+  color: #b5c9e8;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.score strong {
+  color: var(--color-accent-soft);
+  font-size: 1.35rem;
+}
+
+.infoBlock + .infoBlock {
+  margin-top: 0.8rem;
+}
+
+.infoBlock h4 {
+  margin: 0 0 0.35rem;
+  color: #deefff;
+  font-size: 0.86rem;
+}
+
+.infoBlock ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.infoBlock li {
+  border: 1px solid rgba(145, 182, 236, 0.22);
+  border-radius: 9px;
+  background: rgba(7, 12, 22, 0.65);
+  color: #b9cdeb;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.82rem;
+}
+
+.note {
+  margin: 0.7rem 0 0;
+  color: #a8bddf;
+  font-size: 0.82rem;
+}
+
+.note strong {
+  color: #ddedff;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

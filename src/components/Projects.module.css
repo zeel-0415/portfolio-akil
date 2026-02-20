@@ -1,0 +1,273 @@
+.projects {
+  padding: 80px 20px;
+  background: transparent;
+  color: white;
+}
+
+.header {
+  max-width: 980px;
+  margin: 0 auto 2.2rem;
+  text-align: center;
+}
+
+.title {
+  text-align:center;
+  font-size: var(--font-size-h2);
+  margin-bottom: 0.7rem;
+  color: var(--color-accent);
+}
+
+.subtitle {
+  margin: 0 auto 1.2rem;
+  max-width: 720px;
+  color: var(--color-text-secondary);
+}
+
+.statsBar {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.statsBar span {
+  font-size: 0.74rem;
+  color: #b7c8e4;
+  border: 1px solid var(--color-border);
+  background: rgba(18, 28, 46, 0.72);
+  border-radius: 999px;
+  padding: 0.36rem 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.filterButton {
+  border: 1px solid var(--color-border);
+  color: #a8c2e9;
+  background: rgba(15, 23, 39, 0.75);
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  transition: all var(--transition-fast);
+}
+
+.filterButton:hover {
+  color: #ecf7ff;
+}
+
+.filterActive {
+  color: #06121b;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
+  border-color: transparent;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.card {
+  background: linear-gradient(150deg, rgba(14, 22, 37, 0.9), rgba(9, 14, 24, 0.9));
+  border: 1px solid var(--color-border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow: var(--shadow-sm);
+  transition:0.3s;
+}
+
+.card:hover {
+  transform:translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.cardMedia {
+  position: relative;
+}
+
+.image {
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.category {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: rgba(8, 15, 29, 0.82);
+  border: 1px solid rgba(145, 182, 236, 0.3);
+  color: #c4ddff;
+  border-radius: 999px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.projectIndex {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  color: #d2e3ff;
+  font-family: var(--font-family-code);
+  font-size: 0.78rem;
+}
+
+.content {
+  padding:20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.cardTop h3 {
+  margin: 0;
+}
+
+.liveBadge,
+.codeBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.liveBadge {
+  color: #0f2d21;
+  background: #70f1ba;
+}
+
+.codeBadge {
+  color: #d7e6ff;
+  background: rgba(145, 182, 236, 0.18);
+  border: 1px solid rgba(145, 182, 236, 0.25);
+}
+
+.tagline {
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.stackList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.stackTag {
+  border: 1px solid rgba(145, 182, 236, 0.28);
+  color: #adc4e9;
+  background: rgba(11, 18, 31, 0.72);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  padding: 0.2rem 0.48rem;
+}
+
+.links {
+  display:flex;
+  gap:15px;
+  margin-top: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.links a {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
+  color:#041018;
+  padding:8px 16px;
+  border-radius:20px;
+  text-decoration:none;
+  font-weight:600;
+  font-size:0.85rem;
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.moreFromGithub {
+  max-width: 1200px;
+  margin: 2rem auto 0.8rem;
+}
+
+.moreFromGithub h3 {
+  margin: 0 0 0.75rem;
+  color: #dcedff;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.repoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.7rem;
+}
+
+.repoCard {
+  display: block;
+  border: 1px solid rgba(145, 182, 236, 0.22);
+  border-radius: 12px;
+  background: rgba(8, 13, 22, 0.7);
+  padding: 0.8rem;
+  color: #d7e8ff;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.repoCard:hover {
+  transform: translateY(-3px);
+  border-color: rgba(145, 182, 236, 0.4);
+}
+
+.repoCard strong {
+  font-family: var(--font-family-code);
+  color: #ebf6ff;
+}
+
+.repoCard p {
+  margin: 0.45rem 0;
+  color: #9fb8dd;
+  font-size: 0.83rem;
+}
+
+.repoCard small {
+  color: #88a8d5;
+  font-size: 0.72rem;
+}
+
+.githubCta {
+  margin: 1rem auto 0;
+  text-align: center;
+  color: #9db7de;
+  font-size: 0.9rem;
+}
+
+.githubCta a {
+  font-family: var(--font-family-code);
+  color: var(--color-accent-soft);
+}

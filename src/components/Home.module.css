@@ -1,0 +1,255 @@
+/* src/components/Home/Home.module.css */
+
+.heroSection {
+  min-height: 100vh;
+  padding: 7.5rem 2rem 4rem;
+  background: transparent;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.contentWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.textContainer {
+  text-align: center;
+}
+
+.heading {
+  font-size: var(--font-size-h1);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  line-height: 1.1;
+}
+
+.nameHighlight {
+  background: linear-gradient(to right, #00f0ff, #00ffd5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.typewriter {
+  font-size: clamp(1.1rem, 2.8vw, 1.5rem);
+  font-weight: 500;
+  color: var(--color-accent-soft);
+  display: block;
+  margin: 0.8rem 0;
+}
+
+.description {
+  max-width: 700px;
+  margin: 1rem auto;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.primaryButton,
+.secondaryButton {
+  position: relative;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.3s ease, transform 0.3s ease;
+  z-index: 0;
+}
+
+.primaryButton {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
+  color: #03121a;
+  box-shadow: var(--shadow-glow);
+}
+
+.secondaryButton {
+  background: rgba(57, 208, 255, 0.08);
+  color: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+}
+
+.buttonGlow {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.25) 0%, transparent 70%);
+  top: -50%;
+  left: -10%;
+  z-index: -1;
+  transform: rotate(45deg);
+  animation: glowAnim 4s linear infinite;
+}
+
+@keyframes glowAnim {
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+  100% {
+    transform: rotate(360deg) translateX(0);
+  }
+}
+
+.techStack {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.techIcon {
+  width: 50px;
+  height: 50px;
+  transition: transform 0.3s ease;
+  background: rgba(20, 28, 44, 0.8);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 0.45rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.techIcon:hover {
+  transform: scale(1.15);
+}
+
+.iconImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.contentWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.leftContent {
+  flex: 1;
+  min-width: 320px;
+  background: rgba(14, 21, 35, 0.5);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.rightContent {
+  flex: 1;
+  min-width: 300px;
+  max-width: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.lottieAnimation {
+  width: 100%;
+  max-width: 400px;
+  filter: drop-shadow(0 25px 40px rgba(5, 8, 16, 0.5));
+}
+
+.sceneDecor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 900px;
+}
+
+.prism {
+  position: absolute;
+  display: block;
+  border-radius: 14px;
+  transform-style: preserve-3d;
+  background: linear-gradient(150deg, rgba(57, 208, 255, 0.25), rgba(104, 242, 213, 0.12));
+  border: 1px solid rgba(145, 182, 236, 0.24);
+  box-shadow: 0 22px 36px rgba(1, 7, 18, 0.45);
+}
+
+.prismOne {
+  width: 110px;
+  height: 110px;
+  left: 8%;
+  top: 18%;
+  animation: floatA 9s ease-in-out infinite alternate;
+}
+
+.prismTwo {
+  width: 76px;
+  height: 76px;
+  right: 11%;
+  top: 30%;
+  animation: floatB 8s ease-in-out infinite alternate;
+}
+
+.prismThree {
+  width: 92px;
+  height: 92px;
+  right: 18%;
+  bottom: 10%;
+  animation: floatC 10s ease-in-out infinite alternate;
+}
+
+@keyframes floatA {
+  from {
+    transform: rotate3d(1, 1, 0, 18deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate3d(1, 1, 0, -10deg) translate3d(16px, -18px, 30px);
+  }
+}
+
+@keyframes floatB {
+  from {
+    transform: rotate3d(1, 0, 1, -20deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate3d(1, 0, 1, 14deg) translate3d(-12px, 20px, 24px);
+  }
+}
+
+@keyframes floatC {
+  from {
+    transform: rotate3d(0, 1, 1, 16deg) translate3d(0, 0, 0);
+  }
+  to {
+    transform: rotate3d(0, 1, 1, -14deg) translate3d(8px, -12px, 24px);
+  }
+}
+
+@media (max-width: 900px) {
+  .leftContent {
+    padding: 1.4rem;
+  }
+
+  .prism {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism {
+    animation: none;
+  }
+}

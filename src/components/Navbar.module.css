@@ -1,0 +1,132 @@
+.navbar {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  max-width: 1160px;
+  width: 100%;
+  z-index: 100;
+  padding: 0.9rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(16px);
+  background: rgba(9, 14, 25, 0.8);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.scrolled {
+  background: rgba(7, 11, 20, 0.95);
+  box-shadow: var(--shadow-md);
+}
+
+.container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-accent-soft);
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  margin-bottom: 0;
+  font-family: var(--font-family-code);
+}
+
+.dot {
+  color: var(--color-text);
+}
+
+.navGroup {
+  display: flex;
+  align-items: center;
+}
+
+.navLinks {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  transition: all 0.4s ease;
+  margin: 0;
+}
+
+.navItem {
+  font-size: 0.8rem;
+}
+
+.link {
+  color: #a8bad9;
+  font-family: var(--font-family-code);
+  cursor: pointer;
+  transition: color 0.3s ease, background 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.35rem 0.55rem;
+  border-radius: 999px;
+}
+
+.link:hover {
+  color: #e9f6ff;
+  background: rgba(57, 208, 255, 0.16);
+  text-shadow: none;
+}
+
+.active {
+  color: #ebf8ff;
+  background: rgba(57, 208, 255, 0.2);
+  border: 1px solid rgba(57, 208, 255, 0.25);
+}
+
+.menuToggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menuIcon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar {
+    width: calc(100% - 20px);
+    top: 10px;
+    border-radius: 20px;
+    padding: 0.8rem 1rem;
+  }
+
+  .navLinks {
+    flex-direction: column;
+    position: absolute;
+    top: 58px;
+    right: 0;
+    background: #0a1325;
+    border: 1px solid var(--color-border);
+    padding: 0.8rem;
+    border-radius: 14px;
+    display: none;
+    width: min(260px, 80vw);
+    box-shadow: var(--shadow-md);
+  }
+
+  .navLinks.active {
+    display: flex;
+  }
+
+  .menuToggle {
+    display: block;
+  }
+
+  .link {
+    display: block;
+    width: 100%;
+  }
+}
