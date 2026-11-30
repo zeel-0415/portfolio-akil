@@ -14,9 +14,6 @@ export default defineConfig({
           if (id.includes("framer-motion")) {
             return "motion-vendor";
           }
-          if (id.includes("lottie-react") || id.includes("lottie-web")) {
-            return "lottie-vendor";
-          }
           if (id.includes("react-icons")) {
             return "icons-vendor";
           }
