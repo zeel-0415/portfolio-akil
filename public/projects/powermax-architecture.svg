@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="40" x2="1480" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0b1729"/><stop offset="1" stop-color="#061019"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="520" y1="280" x2="1040" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#39d0ff"/><stop offset="1" stop-color="#68f2d5"/>
+    </linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#02060d" flood-opacity=".55"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <g opacity=".16" stroke="#6e9ac2"><path d="M0 110h1600M0 790h1600M110 0v900M1490 0v900"/></g>
+  <text x="110" y="112" fill="#68f2d5" font-family="monospace" font-size="22" letter-spacing="4">PRODUCTION COMMERCE / SYSTEM MAP</text>
+  <text x="110" y="175" fill="#f7fbff" font-family="Arial,sans-serif" font-size="50" font-weight="700">Powermax E-commerce</text>
+  <text x="110" y="220" fill="#94aac9" font-family="Arial,sans-serif" font-size="24">Abstract architecture · no confidential interface</text>
+  <g fill="none" stroke="#3a6688" stroke-width="3" stroke-dasharray="8 10">
+    <path d="M390 445h185M1025 445h185"/><path d="M800 330V250M800 560v90"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="110" y="350" width="280" height="190" rx="26" fill="#0d1c30" stroke="#42698b"/>
+    <rect x="575" y="330" width="450" height="230" rx="34" fill="#0c1b2c" stroke="url(#accent)" stroke-width="3"/>
+    <rect x="1210" y="350" width="280" height="190" rx="26" fill="#0d1c30" stroke="#42698b"/>
+    <rect x="635" y="650" width="330" height="120" rx="22" fill="#0d1c30" stroke="#42698b"/>
+    <rect x="635" y="185" width="330" height="100" rx="22" fill="#0d1c30" stroke="#42698b"/>
+  </g>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="250" y="420" fill="#f7fbff" font-size="31" font-weight="700">Storefront</text>
+    <text x="250" y="465" fill="#91a9c8" font-size="21">Catalogue · Cart · Checkout</text>
+    <text x="250" y="500" fill="#91a9c8" font-size="21">Orders · Reviews · 3D</text>
+    <text x="800" y="418" fill="#f7fbff" font-size="42" font-weight="700">Laravel Commerce Core</text>
+    <text x="800" y="468" fill="#68f2d5" font-size="22">Business logic · Admin · Webhooks</text>
+    <text x="800" y="505" fill="#91a9c8" font-size="20">Idempotency · Status mapping · Attribution</text>
+    <text x="1350" y="410" fill="#f7fbff" font-size="30" font-weight="700">Integrations</text>
+    <text x="1350" y="454" fill="#91a9c8" font-size="20">GoKwik · Razorpay · Vinculum</text>
+    <text x="1350" y="489" fill="#91a9c8" font-size="20">Prozo · GA4 · GTM</text>
+    <text x="800" y="710" fill="#f7fbff" font-size="26" font-weight="700">MySQL · Orders · Inventory</text>
+    <text x="800" y="242" fill="#f7fbff" font-size="25" font-weight="700">Apache · Cloudflare · WAF</text>
+  </g>
+  <circle cx="575" cy="445" r="8" fill="#39d0ff"/><circle cx="1025" cy="445" r="8" fill="#68f2d5"/>
+</svg>

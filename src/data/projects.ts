@@ -1,50 +1,116 @@
-export const projects = [
+export type ProjectCategory = "Professional" | "Full Stack" | "AI / ML";
+
+export type Project = {
+  slug: string;
+  title: string;
+  context: string;
+  year: string;
+  category: ProjectCategory;
+  problem: string;
+  approach: string;
+  outcome: string;
+  stack: string[];
+  image: string;
+  imageAlt: string;
+  featured?: boolean;
+  confidential?: boolean;
+  github?: string;
+};
+
+export const projects: Project[] = [
   {
-    title: "MixDeck",
-    tagline: "Real-time dual-deck DJ mixer using YouTube API",
-    tech: "React, Vite, Context API, YouTube IFrame API",
-    github: "https://github.com/zeel-0415/MiXdECK.git",
-    demo: "https://mixdeck.vercel.app/",
-    image: "/projects/mixdeck.png"
+    slug: "powermax-commerce",
+    title: "Powermax E-commerce Platform",
+    context: "Production commerce · Powermax Fitness",
+    year: "2026",
+    category: "Professional",
+    problem:
+      "Maintain and extend a live commerce platform spanning catalogue, cart, checkout, orders, inventory, shipping and analytics.",
+    approach:
+      "Developed Laravel features and integrated GoKwik, Razorpay, Vinculum ERP and Prozo through REST APIs and webhook workflows with duplicate-callback prevention.",
+    outcome:
+      "Supported production commerce workflows while resolving Apache, Cloudflare, CSRF, caching and session-related incidents.",
+    stack: ["PHP", "Laravel", "MySQL", "REST APIs", "Webhooks", "Cloudflare"],
+    image: "/projects/powermax-architecture.webp",
+    imageAlt: "Abstract architecture diagram for the Powermax commerce integrations",
+    featured: true,
+    confidential: true,
   },
   {
+    slug: "powerdesk-crm",
+    title: "PowerDesk CRM",
+    context: "Internal CRM & support system · Powermax Fitness",
+    year: "2026",
+    category: "Professional",
+    problem:
+      "Create an internal application that connects customer-support workflows with service-management events.",
+    approach:
+      "Built the application on Laravel 11 and Inertia React, integrating Wify TMS through an outbox pattern and webhook receiver.",
+    outcome:
+      "Delivered an internal CRM foundation for support operations and reliable cross-system event handling.",
+    stack: ["Laravel 11", "Inertia.js", "React.js", "MySQL", "Outbox Pattern", "Webhooks"],
+    image: "/projects/powerdesk-architecture.webp",
+    imageAlt: "Abstract architecture diagram for the PowerDesk CRM and Wify TMS integration",
+    featured: true,
+    confidential: true,
+  },
+  {
+    slug: "brandfuel",
+    title: "BrandFuel Website Rebuild",
+    context: "CMS-based Laravel rebuild",
+    year: "2026",
+    category: "Full Stack",
+    problem:
+      "Replace a WordPress marketing site with a maintainable application and purpose-built content workflow.",
+    approach:
+      "Rebuilt it in Laravel, Bootstrap 5 and MySQL with role-based permissions, blogs, services, FAQs, rich-text editing, image uploads and SMTP password reset.",
+    outcome:
+      "Produced a custom CMS-backed application deployed to cPanel through a Git-based workflow.",
+    stack: ["Laravel", "Bootstrap 5", "MySQL", "RBAC", "SMTP", "cPanel"],
+    image: "/projects/brandfuel.webp",
+    imageAlt: "Abstract content-management interface representing the BrandFuel rebuild",
+  },
+  {
+    slug: "codevisor",
     title: "CodeVisor",
-    tagline: "AI-powered code optimization & complexity analyzer",
-    tech: "React, Flask, TensorFlow, AST Parsing",
-    github: "https://github.com/zeel-0415/CodeVisor.git",
-    demo: "#",
-    image: "/projects/codevisor.png"
+    context: "AI-powered code analysis",
+    year: "2024",
+    category: "AI / ML",
+    problem: "Make code optimization feedback available through an interactive web experience.",
+    approach:
+      "Combined AST and NLP analysis in a Python, TensorFlow and Flask service with a React.js frontend for real-time analysis.",
+    outcome: "Built a working full-stack project that connects machine-learning analysis to a browser interface.",
+    stack: ["Python", "TensorFlow", "Flask", "React.js", "AST", "NLP"],
+    image: "/projects/codevisor.webp",
+    imageAlt: "CodeVisor code-analysis interface",
+    github: "https://github.com/zeel-0415/CodeVisor",
   },
   {
-    title: "Yasin Motors",
-    tagline: "Full-stack car rental management system",
-    tech: "PHP, MySQL, Bootstrap, AJAX",
-    github: "https://github.com/zeel-0415/Yasin_motors.git",
-    demo: "#",
-    image: "/projects/yasin.png"
+    slug: "car-rental",
+    title: "Car Rental Management System",
+    context: "Database-backed rental operations",
+    year: "2024",
+    category: "Full Stack",
+    problem: "Manage vehicles, rentals, payments and administrative workflows in one web application.",
+    approach:
+      "Designed a PHP and MySQL system with a normalized database, fleet management, payment processing and an admin dashboard.",
+    outcome: "Delivered automated rental workflows backed by structured business logic and relational data.",
+    stack: ["PHP", "MySQL", "JavaScript", "Database Design", "Admin Dashboard"],
+    image: "/projects/car-rental.webp",
+    imageAlt: "Car rental management system interface",
+    github: "https://github.com/zeel-0415/Yasin_motors",
   },
   {
-    title: "Order Processing System",
-    tagline: "Role-based Spring Boot commerce backend",
-    tech: "Spring Boot, Security, JPA, PostgreSQL",
-    github: "https://github.com/zeel-0415/OrderSystemManagement.git",
-    demo: "#",
-    image: "/projects/order.png"
+    slug: "celestiq",
+    title: "Celestiq",
+    context: "ISRO Bharatiya Antariksh Hackathon",
+    year: "2026",
+    category: "AI / ML",
+    problem: "Explore exoplanet detection through a physics-informed artificial-intelligence approach.",
+    approach: "Built a physics-informed AI platform as an entry for the ISRO Bharatiya Antariksh Hackathon 2026.",
+    outcome: "Applied AI/ML fundamentals to a scientific problem in a hackathon setting.",
+    stack: ["Python", "AI / ML", "Physics-informed Modeling"],
+    image: "/projects/celestiq.webp",
+    imageAlt: "Abstract visualization of orbital data for the Celestiq project",
   },
-  {
-    title: "Feedback Management System",
-    tagline: "Secure role-based feedback platform",
-    tech: "Flask, SQLAlchemy, SQLite",
-    github: "https://github.com/zeel-0415/Role-Based-Feedback-Management-System.git",
-    demo: "#",
-    image: "/projects/feedback.png"
-  },
-  {
-    title: "Traction Ideas",
-    tagline: "Community idea wall with voting & moderation",
-    tech: "PHP, MySQL, Bootstrap",
-    github: "https://github.com/zeel-0415/traction-ideas-feedback-wall.git",
-    demo: "#",
-    image: "/projects/traction.png"
-  }
 ];
