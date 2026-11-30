@@ -8,6 +8,7 @@ const About = lazy(() => import("./components/About"));
 const Skills = lazy(() => import("./components/Skills"));
 const HiringProof = lazy(() => import("./components/HiringProof"));
 const Projects = lazy(() => import("./components/Projects"));
+const ArchitectConsole = lazy(() => import("./components/ArchitectConsole"));
 const GithubStats = lazy(() => import("./components/GithubStats"));
 const Experience = lazy(() => import("./components/Experience"));
 const HireMe = lazy(() => import("./components/HireMe"));
@@ -25,6 +26,7 @@ const App = () => {
           <Skills />
           <HiringProof />
           <Projects />
+          <ArchitectConsole />
           <GithubStats />
           <Experience />
           <HireMe />
