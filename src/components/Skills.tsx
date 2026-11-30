@@ -1,79 +1,54 @@
-// components/Skills.tsx
-import React from 'react';
-import styles from './Skills.module.css';
-import { motion } from 'framer-motion';
-import {
-  SiJavascript, SiPython, SiTypescript, SiReact, SiNodedotjs, SiMongodb, SiCplusplus, SiPhp, SiHtml5, SiCss3, SiTailwindcss, SiExpress,
-  SiMysql, SiSqlite, SiPostman, SiGit, SiTensorflow, SiScikitlearn, SiDjango, SiFlask
-} from 'react-icons/si';
+import { motion } from "framer-motion";
+import { skillGroups } from "../data/skills";
+import styles from "./Skills.module.css";
 
-const skillData = [
-  { name: 'JavaScript', icon: <SiJavascript /> },
-  { name: 'Python', icon: <SiPython /> },
-  { name: 'TypeScript', icon: <SiTypescript /> },
-  { name: 'React', icon: <SiReact /> },
-  { name: 'Node.js', icon: <SiNodedotjs /> },
-  { name: 'Express', icon: <SiExpress /> },
-  { name: 'MongoDB', icon: <SiMongodb /> },
-  { name: 'MySQL', icon: <SiMysql /> },
-  { name: 'SQLite', icon: <SiSqlite /> },
-  { name: 'Postman', icon: <SiPostman /> },
-  { name: 'Git', icon: <SiGit /> },
+const Skills = () => (
+  <section id="skills" className={styles.skills} aria-labelledby="skills-title">
+    <div className={styles.container}>
+      <div className={styles.heading}>
+        <span className={styles.eyebrow}>Technical toolkit</span>
+        <h2 id="skills-title">Skills grounded in shipped work.</h2>
+        <p>
+          Primary strengths are emphasized. Familiar and project-based tools are labelled so the portfolio stays
+          honest about depth.
+        </p>
+      </div>
 
-  { name: 'C++', icon: <SiCplusplus /> },
-  { name: 'PHP', icon: <SiPhp /> },
-  { name: 'HTML5', icon: <SiHtml5 /> },
-  { name: 'CSS3', icon: <SiCss3 /> },
-  { name: 'TailwindCSS', icon: <SiTailwindcss /> },
-  { name: 'TensorFlow', icon: <SiTensorflow /> },
-  { name: 'scikit-learn', icon: <SiScikitlearn /> },
-  { name: 'Django', icon: <SiDjango /> },
-  { name: 'Flask', icon: <SiFlask /> },
-];
-
-const Skills: React.FC = () => {
-  return (
-    <section id="skills" className={styles.skills}>
-      <motion.h2
-        className={styles.title}
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        Skills
-      </motion.h2>
-
-      <motion.div
-        className={styles.grid}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        variants={{
-          hidden: {},
-          visible: {
-            transition: {
-              staggerChildren: 0.1,
-            },
-          },
-        }}
-      >
-        {skillData.map((skill, index) => (
-          <motion.div
-            className={styles.skillItem}
-            key={index}
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            whileHover={{ scale: 1.15 }}
+      <div className={styles.grid}>
+        {skillGroups.map((group, groupIndex) => (
+          <motion.article
+            key={group.title}
+            className={`${styles.group} ${group.title === "Integrations & DevOps" ? styles.wide : ""}`}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: Math.min(groupIndex * 0.06, 0.18) }}
           >
-            <div className={styles.icon}>{skill.icon}</div>
-            <p className={styles.skillName}>{skill.name}</p>
-          </motion.div>
+            <div className={styles.groupHeader}>
+              <span className={styles.index}>{String(groupIndex + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{group.title}</h3>
+                <p>{group.description}</p>
+              </div>
+            </div>
+
+            <ul className={styles.skillList}>
+              {group.skills.map((skill) => (
+                <li
+                  key={skill.name}
+                  className={`${styles.skill} ${skill.primary ? styles.primary : ""}`}
+                >
+                  <span>{skill.name}</span>
+                  {skill.primary ? <small>Primary</small> : null}
+                  {skill.qualifier ? <small>{skill.qualifier}</small> : null}
+                </li>
+              ))}
+            </ul>
+          </motion.article>
         ))}
-      </motion.div>
-    </section>
-  );
-};
+      </div>
+    </div>
+  </section>
+);
 
 export default Skills;
