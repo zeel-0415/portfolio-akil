@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import EvidenceStrip from "./components/EvidenceStrip";
@@ -13,23 +14,32 @@ const Contact = lazy(() => import("./components/Contact"));
 const Footer = lazy(() => import("./components/Footer"));
 
 const App = () => (
-  <div className="appShell">
-    <div className="appContent">
-      <Navbar />
-      <Home />
-      <EvidenceStrip />
-      <Suspense fallback={null}>
-        <Projects />
-        <ArchitectConsole />
-        <Experience />
-        <Skills />
-        <About />
-        <Contact />
-        <Footer />
-      </Suspense>
-      <ScrollToTop />
+  <MotionConfig reducedMotion="user">
+    <div className="appShell">
+      <a className="skipLink" href="#main-content">
+        Skip to main content
+      </a>
+      <div className="appContent">
+        <Navbar />
+        <main id="main-content">
+          <Home />
+          <EvidenceStrip />
+          <Suspense fallback={null}>
+            <Projects />
+            <ArchitectConsole />
+            <Experience />
+            <Skills />
+            <About />
+            <Contact />
+          </Suspense>
+        </main>
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
+        <ScrollToTop />
+      </div>
     </div>
-  </div>
+  </MotionConfig>
 );
 
 export default App;

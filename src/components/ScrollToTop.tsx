@@ -7,13 +7,14 @@ const ScrollToTop = () => {
   const [visible, setVisible] = useState(false);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   useEffect(() => {
     const toggle = () => setVisible(window.scrollY > 420);
     toggle();
-    window.addEventListener("scroll", toggle);
+    window.addEventListener("scroll", toggle, { passive: true });
     return () => window.removeEventListener("scroll", toggle);
   }, []);
 
