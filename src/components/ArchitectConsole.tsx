@@ -24,9 +24,15 @@ const ArchitectConsole = () => {
   };
 
   const discussArchitecture = () => {
+    const message = architectureContactMessage(input, plan);
+    try {
+      window.sessionStorage.setItem("architectureBrief", message);
+    } catch {
+      // Storage can be unavailable in strict privacy modes; the event still handles the handoff.
+    }
     window.dispatchEvent(
       new CustomEvent("architecture:discuss", {
-        detail: { message: architectureContactMessage(input, plan) },
+        detail: { message },
       }),
     );
     window.location.hash = "contact";

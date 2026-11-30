@@ -1,76 +1,194 @@
 .contact {
-  padding: var(--spacing-xl) var(--spacing-sm);
-  background: transparent;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  padding: clamp(5rem, 10vw, 8rem) 1.25rem;
 }
 
-.title {
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  width: min(1080px, 100%);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--color-accent-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.intro h2 {
+  margin: 0;
+  color: var(--color-text);
   font-size: var(--font-size-h2);
-  color: var(--color-accent);
-  margin-bottom: var(--spacing-md);
-  text-align: center;
+  line-height: 1.12;
+}
+
+.intro > p:not(.eyebrow) {
+  margin: 1rem 0 0;
+  color: var(--color-text-secondary);
+  line-height: 1.75;
+}
+
+.directLinks {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.6rem;
+}
+
+.directLinks a,
+.location {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: #d7e6f5;
+  font-size: 0.84rem;
+}
+
+.directLinks a span,
+.location small {
+  color: #7f94ae;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .form {
-  max-width: 500px;
-  width: 100%;
-  background: linear-gradient(155deg, rgba(15, 23, 40, 0.92), rgba(9, 14, 24, 0.92));
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1.35rem, 4vw, 2rem);
   border: 1px solid var(--color-border);
-  padding: var(--spacing-md);
-  border-radius: 12px;
+  border-radius: 24px;
+  background: linear-gradient(150deg, rgba(15, 26, 43, 0.88), rgba(7, 13, 23, 0.9));
   box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-sm);
 }
 
-.input,
-.textarea {
+.fieldRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.42rem;
+  color: #cbdbea;
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.field input,
+.field textarea {
   width: 100%;
-  padding: var(--spacing-sm);
-  background-color: rgba(7, 11, 20, 0.8);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  border: 1px solid rgba(143, 176, 214, 0.25);
+  border-radius: 11px;
+  background: rgba(4, 10, 18, 0.72);
   color: var(--color-text);
-  font-size: var(--font-size-base);
 }
 
-.textarea {
+.field input {
+  height: 3rem;
+  padding: 0 0.85rem;
+}
+
+.field textarea {
+  min-height: 150px;
+  padding: 0.75rem 0.85rem;
   resize: vertical;
-  min-height: 100px;
+  line-height: 1.55;
 }
 
-.button {
-  padding: var(--spacing-sm) var(--spacing-md);
-  background: linear-gradient(90deg, var(--color-accent), var(--color-accent-soft));
-  color: #03121a;
-  border-radius: 25px;
-  font-weight: var(--font-weight-bold);
-  transition: background-color var(--transition-fast);
+.field input:hover,
+.field textarea:hover {
+  border-color: rgba(143, 176, 214, 0.52);
 }
 
-.button:hover {
+.field small {
+  display: block;
+  margin-top: 0.3rem;
+  color: #71869f;
+  font-size: 0.66rem;
+  text-align: right;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.submitRow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.submitRow button {
+  flex: 0 0 auto;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  color: #031411;
+  font-weight: 750;
+}
+
+.submitRow button:hover:not(:disabled) {
   filter: brightness(1.08);
 }
 
-.button:disabled {
-  background-color: var(--color-text-secondary);
-  cursor: not-allowed;
+.privacy {
+  margin: 0;
+  color: #71869f;
+  font-size: 0.68rem;
+  line-height: 1.5;
 }
 
-@media (max-width: 767px) {
-  .title {
-    font-size: var(--font-size-h3);
+.status {
+  min-height: 1.4rem;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.success {
+  color: var(--color-success);
+}
+
+.error {
+  color: #ff91a4;
+}
+
+@media (max-width: 820px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .fieldRow {
+    grid-template-columns: 1fr;
   }
 
-  .form {
-    padding: var(--spacing-sm);
+  .submitRow {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .input,
-  .textarea {
-    font-size: var(--font-size-sm);
+  .directLinks a,
+  .location {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.25rem;
   }
 }
