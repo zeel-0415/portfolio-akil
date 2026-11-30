@@ -3,10 +3,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 type DeferredSectionProps = {
   children: ReactNode;
   minHeight?: number;
-  label: string;
 };
 
-const DeferredSection = ({ children, minHeight = 360, label }: DeferredSectionProps) => {
+const DeferredSection = ({ children, minHeight = 360 }: DeferredSectionProps) => {
   const markerRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
 
@@ -38,7 +37,7 @@ const DeferredSection = ({ children, minHeight = 360, label }: DeferredSectionPr
       ref={markerRef}
       className="deferredSection"
       style={ready ? undefined : { minHeight }}
-      aria-label={ready ? undefined : `${label} will load as it approaches the viewport`}
+      aria-hidden={ready ? undefined : true}
     >
       {ready ? children : null}
     </div>

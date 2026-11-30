@@ -32,7 +32,7 @@ const Navbar = () => {
   return (
     <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`} aria-label="Primary navigation">
       <div className={styles.container}>
-        <a className={styles.logo} href="#home" aria-label="Akil Pathan, home" onClick={() => setIsOpen(false)}>
+        <a className={styles.logo} href="#home" aria-label="Akil.dev — Akil Pathan home" onClick={() => setIsOpen(false)}>
           Akil<span>.dev</span>
         </a>
 

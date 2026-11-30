@@ -32,7 +32,7 @@ const LazySection = ({ children, label, minHeight, defer = true }: LazySectionPr
   );
 
   return defer ? (
-    <DeferredSection label={label} minHeight={minHeight}>
+    <DeferredSection minHeight={minHeight}>
       {content}
     </DeferredSection>
   ) : (
