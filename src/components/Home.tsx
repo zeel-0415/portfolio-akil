@@ -5,13 +5,19 @@ import styles from "./Home.module.css";
 const HeroScene = lazy(() => import("./HeroScene"));
 
 const StaticHeroVisual = () => (
-  <div className={styles.staticVisual} aria-hidden="true">
-    <span className={styles.staticCore}>AP</span>
-    <span className={`${styles.orbitNode} ${styles.nodeOne}`} />
-    <span className={`${styles.orbitNode} ${styles.nodeTwo}`} />
-    <span className={`${styles.orbitNode} ${styles.nodeThree}`} />
+  <div className={styles.staticVisual} data-testid="hero-static-visual" aria-hidden="true">
+    <svg viewBox="0 0 520 520">
+      <path d="M156 188c-47 30-50 101-5 136 41 33 99 11 130-42 35-60 84-91 122-64 39 27 22 94-20 119-45 27-93-5-119-58-27-55-62-107-108-91Z" />
+      <path d="M164 335c45 27 93-5 119-58 27-55 62-107 108-91 47 30 50 101 5 136-41 33-99 11-130-42-35-60-84-91-122-64-39 27-22 94 20 119Z" />
+    </svg>
   </div>
 );
+
+const reveal = {
+  initial: { opacity: 0, y: 12 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.3, ease: "easeOut" as const },
+};
 
 const Home = () => {
   const [showScene, setShowScene] = useState(false);
@@ -38,88 +44,47 @@ const Home = () => {
     <section className={styles.heroSection} id="home" aria-labelledby="home-title">
       <div className={styles.contentWrapper}>
         <div className={styles.leftContent}>
-          <motion.div
-            className={styles.availability}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-          >
+          <motion.div className={styles.availability} {...reveal}>
             <span aria-hidden="true" />
             Open to opportunities · Mumbai, India
           </motion.div>
 
-          <motion.h1
-            id="home-title"
-            className={styles.heading}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.06 }}
-          >
+          <motion.h1 id="home-title" className={styles.heading} {...reveal} transition={{ ...reveal.transition, delay: 0.04 }}>
             I build reliable web products from storefront to system integration.
           </motion.h1>
 
-          <motion.p
-            className={styles.positioning}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.14 }}
-          >
-            Full-Stack Developer <span aria-hidden="true">|</span> Laravel, React.js, MySQL{" "}
-            <span aria-hidden="true">|</span> E-commerce &amp; API Integrations
+          <motion.p className={styles.positioning} {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
+            Full-Stack Developer <span aria-hidden="true">·</span> Laravel, React.js, MySQL{" "}
+            <span aria-hidden="true">·</span> E-commerce &amp; API Integrations
           </motion.p>
 
-          <motion.p
-            className={styles.description}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22, duration: 0.55 }}
-          >
+          <motion.p className={styles.description} {...reveal} transition={{ ...reveal.transition, delay: 0.12 }}>
             I&apos;m Akil Pathan, a Mumbai-based developer experienced in production Laravel commerce,
             internal CRM tools, payment and ERP integrations, and frontend modernization.
           </motion.p>
 
-          <motion.div
-            className={styles.buttons}
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.5 }}
-          >
-            <a
-              href="#projects"
-              className={styles.primaryButton}
-            >
+          <motion.div className={styles.buttons} {...reveal} transition={{ ...reveal.transition, delay: 0.16 }}>
+            <a href="#projects" className={styles.primaryButton}>
               View selected work
-              <span aria-hidden="true">↘</span>
             </a>
-
-            <a
-              href="/dev.pdf"
-              className={styles.secondaryButton}
-              download
-            >
-              Download Résumé
+            <a href="/dev.pdf" className={styles.secondaryButton} download>
+              Download Resume
             </a>
           </motion.div>
         </div>
 
-        <motion.div
-          className={styles.rightContent}
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.18 }}
-        >
-          {showScene ? (
-            <Suspense fallback={<StaticHeroVisual />}>
-              <HeroScene />
-            </Suspense>
-          ) : (
-            <StaticHeroVisual />
-          )}
-          <div className={styles.visualCaption}>
-            <span>01</span>
-            <p>Interfaces connected to dependable business systems.</p>
+        <motion.figure className={styles.rightContent} {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
+          <div className={styles.sceneFrame}>
+            {showScene ? (
+              <Suspense fallback={<StaticHeroVisual />}>
+                <HeroScene />
+              </Suspense>
+            ) : (
+              <StaticHeroVisual />
+            )}
           </div>
-        </motion.div>
+          <figcaption className={styles.visualCaption}>Interfaces connected to dependable business systems.</figcaption>
+        </motion.figure>
       </div>
     </section>
   );

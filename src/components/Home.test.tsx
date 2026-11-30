@@ -19,7 +19,7 @@ describe("Home reduced-motion path", () => {
 
     render(<Home />);
 
-    expect(screen.getByText("AP")).toBeInTheDocument();
+    expect(screen.getByTestId("hero-static-visual")).toBeInTheDocument();
     expect(document.querySelector("canvas")).not.toBeInTheDocument();
   });
 });
