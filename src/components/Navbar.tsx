@@ -29,7 +29,8 @@ const Navbar = () => {
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const savedTheme = window.localStorage.getItem("portfolio-theme");
+    let savedTheme: string | null = null;
+    try { savedTheme = window.localStorage.getItem("portfolio-theme"); } catch { /* Storage may be blocked. */ }
     const manualTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
 
     if (manualTheme) document.documentElement.dataset.theme = manualTheme;
@@ -58,7 +59,14 @@ const Navbar = () => {
       { rootMargin: "-20% 0px -68%", threshold: [0, 0.25, 0.6] },
     );
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const additions = new MutationObserver(() => {
+      navigation.forEach(({ href }) => {
+        const section = document.getElementById(href.slice(1));
+        if (section && !sections.includes(section)) { sections.push(section); observer.observe(section); }
+      });
+    });
+    additions.observe(document.getElementById("main-content") ?? document.body, { childList: true, subtree: true });
+    return () => { observer.disconnect(); additions.disconnect(); };
   }, []);
 
   useEffect(() => {
@@ -73,7 +81,7 @@ const Navbar = () => {
   const toggleTheme = () => {
     const nextTheme: Theme = theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem("portfolio-theme", nextTheme);
+    try { window.localStorage.setItem("portfolio-theme", nextTheme); } catch { /* Theme still works for this visit. */ }
     setTheme(nextTheme);
   };
 

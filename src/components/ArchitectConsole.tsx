@@ -103,7 +103,7 @@ const ArchitectConsole = () => {
             </div>
 
             <button className={styles.discussButton} type="button" onClick={discussArchitecture}>
-              Discuss this architecture <span aria-hidden="true">↗</span>
+              Discuss this architecture
             </button>
           </div>
         </div>

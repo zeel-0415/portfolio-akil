@@ -1,23 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import styles from "./Home.module.css";
 
 const HeroScene = lazy(() => import("./HeroScene"));
 
 const StaticHeroVisual = () => (
   <div className={styles.staticVisual} data-testid="hero-static-visual" aria-hidden="true">
-    <svg viewBox="0 0 520 520">
-      <path d="M156 188c-47 30-50 101-5 136 41 33 99 11 130-42 35-60 84-91 122-64 39 27 22 94-20 119-45 27-93-5-119-58-27-55-62-107-108-91Z" />
-      <path d="M164 335c45 27 93-5 119-58 27-55 62-107 108-91 47 30 50 101 5 136-41 33-99 11-130-42-35-60-84-91-122-64-39 27-22 94 20 119Z" />
-    </svg>
+    <img src="/hero-knot.svg" width="520" height="520" alt="" />
   </div>
 );
-
-const reveal = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.3, ease: "easeOut" as const },
-};
 
 const Home = () => {
   const [showScene, setShowScene] = useState(false);
@@ -44,36 +34,36 @@ const Home = () => {
     <section className={styles.heroSection} id="home" aria-labelledby="home-title">
       <div className={styles.contentWrapper}>
         <div className={styles.leftContent}>
-          <motion.div className={styles.availability} {...reveal}>
+          <div className={styles.availability}>
             <span aria-hidden="true" />
             Open to opportunities · Mumbai, India
-          </motion.div>
+          </div>
 
-          <motion.h1 id="home-title" className={styles.heading} {...reveal} transition={{ ...reveal.transition, delay: 0.04 }}>
+          <h1 id="home-title" className={styles.heading}>
             I build reliable web products from storefront to system integration.
-          </motion.h1>
+          </h1>
 
-          <motion.p className={styles.positioning} {...reveal} transition={{ ...reveal.transition, delay: 0.08 }}>
+          <p className={styles.positioning}>
             Full-Stack Developer <span aria-hidden="true">·</span> Laravel, React.js, MySQL{" "}
             <span aria-hidden="true">·</span> E-commerce &amp; API Integrations
-          </motion.p>
+          </p>
 
-          <motion.p className={styles.description} {...reveal} transition={{ ...reveal.transition, delay: 0.12 }}>
+          <p className={styles.description}>
             I&apos;m Akil Pathan, a Mumbai-based developer experienced in production Laravel commerce,
             internal CRM tools, payment and ERP integrations, and frontend modernization.
-          </motion.p>
+          </p>
 
-          <motion.div className={styles.buttons} {...reveal} transition={{ ...reveal.transition, delay: 0.16 }}>
+          <div className={styles.buttons}>
             <a href="#projects" className={styles.primaryButton}>
               View selected work
             </a>
             <a href="/dev.pdf" className={styles.secondaryButton} download>
               Download Resume
             </a>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.figure className={styles.rightContent} {...reveal} transition={{ ...reveal.transition, delay: 0.1 }}>
+        <figure className={styles.rightContent}>
           <div className={styles.sceneFrame}>
             {showScene ? (
               <Suspense fallback={<StaticHeroVisual />}>
@@ -84,7 +74,7 @@ const Home = () => {
             )}
           </div>
           <figcaption className={styles.visualCaption}>Interfaces connected to dependable business systems.</figcaption>
-        </motion.figure>
+        </figure>
       </div>
     </section>
   );

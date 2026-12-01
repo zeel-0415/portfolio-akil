@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { experience } from "../data/experience";
 import styles from "./Experience.module.css";
 
@@ -15,30 +14,23 @@ const Experience = () => {
         </div>
 
         <ol className={styles.timeline}>
-          {experience.map((entry, index) => (
-            <motion.li
+          {experience.map((entry) => (
+            <li
               key={`${entry.company}-${entry.startDate}`}
-              className={`${styles.entry} ${entry.featured ? styles.featured : ""}`}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.42, delay: Math.min(index * 0.08, 0.16) }}
+              className={styles.entry}
             >
-              <div className={styles.marker} aria-hidden="true">
-                <span>{String(index + 1).padStart(2, "0")}</span>
+              <div className={styles.meta}>
+                <time dateTime={`${entry.startDate}/${entry.endDate}`}>{entry.dateLabel}</time>
+                <span>{entry.location}</span>
               </div>
 
               <article className={styles.card}>
-                <div className={styles.cardHeader}>
+                <div >
                   <div>
                     <span className={styles.employmentType}>{entry.employmentType}</span>
                     <h3>{entry.title}</h3>
                     {entry.focus ? <p className={styles.focus}>{entry.focus}</p> : null}
                     <p className={styles.company}>{entry.company}</p>
-                  </div>
-                  <div className={styles.meta}>
-                    <time dateTime={`${entry.startDate}/${entry.endDate}`}>{entry.dateLabel}</time>
-                    <span>{entry.location}</span>
                   </div>
                 </div>
 
@@ -54,7 +46,7 @@ const Experience = () => {
                   ))}
                 </div>
               </article>
-            </motion.li>
+            </li>
           ))}
         </ol>
       </div>

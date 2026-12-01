@@ -220,7 +220,7 @@ const Contact = () => {
 
           <div className={styles.submitRow}>
             <button type="submit" disabled={loading}>
-              {loading ? "Sending…" : "Send message"} <span aria-hidden="true">↗</span>
+              {loading ? "Sending…" : "Send message"}
             </button>
             <p className={styles.privacy}>Your details are used only to reply. Delivery is handled by EmailJS.</p>
           </div>

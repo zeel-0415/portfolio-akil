@@ -1,16 +1,11 @@
-import { motion } from "framer-motion";
 import styles from "./About.module.css";
 
 const About = () => {
   return (
     <section id="about" className={styles.about} aria-labelledby="about-title">
       <div className={styles.content}>
-        <motion.div
+        <div
           className={styles.imageWrapper}
-          initial={{ opacity: 0, scale: 0.94, y: 24 }}
-          whileInView={{ opacity: 1, scale: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
         >
           <div className={styles.portraitFrame}>
             <img
@@ -22,18 +17,10 @@ const About = () => {
               alt="Akil Pathan"
             />
           </div>
-          <div className={styles.imageLabel}>
-            <span>Mumbai, India</span>
-            <strong>Full-Stack Developer</strong>
-          </div>
-        </motion.div>
+        </div>
 
-        <motion.div
+        <div
           className={styles.textContent}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
         >
           <span className={styles.eyebrow}>About</span>
           <h2 id="about-title" className={styles.title}>
@@ -63,7 +50,7 @@ const About = () => {
               <dd>ISRO Bharatiya Antariksh Hackathon 2026 participant</dd>
             </div>
           </dl>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

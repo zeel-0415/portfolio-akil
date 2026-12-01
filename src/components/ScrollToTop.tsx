@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { FaArrowUp } from "react-icons/fa";
 import styles from "./ScrollToTop.module.css";
 
 const ScrollToTop = () => {
@@ -19,25 +17,18 @@ const ScrollToTop = () => {
   }, []);
 
   return (
-    <AnimatePresence>
+    <>
       {visible ? (
-        <motion.button
+        <button
           onClick={scrollToTop}
           title="Back to top"
           aria-label="Scroll to top"
           className={styles.scrollTop}
-          initial={{ opacity: 0, y: 28, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.9 }}
-          transition={{ duration: 0.25, ease: "easeOut" }}
-          whileHover={{ scale: 1.04, y: -1 }}
-          whileTap={{ scale: 0.96 }}
         >
-          <FaArrowUp />
           <span>Top</span>
-        </motion.button>
+        </button>
       ) : null}
-    </AnimatePresence>
+    </>
   );
 };
 

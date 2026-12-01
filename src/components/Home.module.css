@@ -129,17 +129,9 @@
   place-items: center;
 }
 
-.staticVisual svg {
+.staticVisual img {
   width: min(82%, 28rem);
   height: min(82%, 28rem);
-  fill: var(--color-accent);
-  stroke: var(--color-accent);
-  stroke-linejoin: round;
-  stroke-width: 3;
-}
-
-.staticVisual path + path {
-  fill: var(--color-surface);
 }
 
 .visualCaption {

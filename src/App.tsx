@@ -1,5 +1,4 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import EvidenceStrip from "./components/EvidenceStrip";
@@ -41,7 +40,7 @@ const LazySection = ({ children, label, minHeight, defer = true }: LazySectionPr
 };
 
 const App = () => (
-  <MotionConfig reducedMotion="user">
+  <>
     <div className="appShell">
       <a className="skipLink" href="#main-content">
         Skip to main content
@@ -76,7 +75,7 @@ const App = () => (
         <ScrollToTop />
       </div>
     </div>
-  </MotionConfig>
+  </>
 );
 
 export default App;
