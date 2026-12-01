@@ -1,35 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import WorkPreview from "./WorkPreview";
 import styles from "./Home.module.css";
 
-const HeroScene = lazy(() => import("./HeroScene"));
-
-const StaticHeroVisual = () => (
-  <div className={styles.staticVisual} data-testid="hero-static-visual" aria-hidden="true">
-    <img src="/hero-knot.svg" width="520" height="520" alt="" />
-  </div>
-);
-
 const Home = () => {
-  const [showScene, setShowScene] = useState(false);
-
-  useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateScene = () => {
-      const nav = navigator as Navigator & { deviceMemory?: number };
-      const hasCapacity = (nav.deviceMemory ?? 8) > 4 && (navigator.hardwareConcurrency ?? 8) > 4;
-      setShowScene(!motionQuery.matches && window.innerWidth >= 900 && hasCapacity);
-    };
-
-    updateScene();
-    motionQuery.addEventListener("change", updateScene);
-    window.addEventListener("resize", updateScene);
-
-    return () => {
-      motionQuery.removeEventListener("change", updateScene);
-      window.removeEventListener("resize", updateScene);
-    };
-  }, []);
-
   return (
     <section className={styles.heroSection} id="home" aria-labelledby="home-title">
       <div className={styles.contentWrapper}>
@@ -55,7 +27,7 @@ const Home = () => {
 
           <div className={styles.buttons}>
             <a href="#projects" className={styles.primaryButton}>
-              View selected work
+              View selected work <span aria-hidden="true">↗</span>
             </a>
             <a href="/dev.pdf" className={styles.secondaryButton} download>
               Download Resume
@@ -63,18 +35,7 @@ const Home = () => {
           </div>
         </div>
 
-        <figure className={styles.rightContent}>
-          <div className={styles.sceneFrame}>
-            {showScene ? (
-              <Suspense fallback={<StaticHeroVisual />}>
-                <HeroScene />
-              </Suspense>
-            ) : (
-              <StaticHeroVisual />
-            )}
-          </div>
-          <figcaption className={styles.visualCaption}>Interfaces connected to dependable business systems.</figcaption>
-        </figure>
+        <div className={styles.rightContent}><WorkPreview /></div>
       </div>
     </section>
   );

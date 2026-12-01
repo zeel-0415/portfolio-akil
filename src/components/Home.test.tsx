@@ -1,25 +1,16 @@
 import { render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
+import userEvent from "@testing-library/user-event";
 import Home from "./Home";
 
-describe("Home reduced-motion path", () => {
-  afterEach(() => vi.unstubAllGlobals());
-
-  it("keeps the static visual when reduced motion is requested", () => {
-    vi.stubGlobal("matchMedia", (query: string) => ({
-      matches: query === "(prefers-reduced-motion: reduce)",
-      media: query,
-      onchange: null,
-      addListener: () => undefined,
-      removeListener: () => undefined,
-      addEventListener: () => undefined,
-      removeEventListener: () => undefined,
-      dispatchEvent: () => false,
-    }));
-
+describe("Interactive home preview", () => {
+  it("switches the preview and live destination together", async () => {
+    const user = userEvent.setup();
     render(<Home />);
 
-    expect(screen.getByTestId("hero-static-visual")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "PowerDesk" }));
+    expect(screen.getByRole("link", { name: "Open PowerDesk website" })).toHaveAttribute("href", "https://crm.powermaxfitness.net/login");
+    expect(screen.getByAltText("PowerDesk public website preview")).toBeInTheDocument();
     expect(document.querySelector("canvas")).not.toBeInTheDocument();
   });
 });

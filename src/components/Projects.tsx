@@ -3,12 +3,10 @@ import { FaGithub, FaGlobe } from "react-icons/fa6";
 import { projects } from "../data/projects";
 import type { ProjectCategory } from "../data/projects";
 import styles from "./Projects.module.css";
-import ProjectDiagram from "./ProjectDiagram";
 
 type ProjectFilter = "All" | ProjectCategory;
 
 const filters: ProjectFilter[] = ["All", "Professional", "Full Stack", "AI / ML"];
-const hasDiagram = (slug: string) => ["powermax-commerce", "powerdesk-crm", "brandfuel", "celestiq"].includes(slug);
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
@@ -52,7 +50,9 @@ const Projects = () => {
               className={styles.card}
             >
               <div className={styles.media}>
-                {hasDiagram(project.slug) ? <ProjectDiagram slug={project.slug} label={project.imageAlt} /> : <img
+                <div className={styles.browserBar}><span aria-hidden="true">● ● ●</span><span>{project.liveUrl ? new URL(project.liveUrl).hostname : project.title}</span><span aria-hidden="true">↗</span></div>
+                <a href={project.liveUrl ?? project.github ?? project.image} target="_blank" rel="noreferrer" className={styles.previewLink} aria-label={"Open " + project.title}>
+                <img
                   src={project.image}
                   width="1600"
                   height="900"
@@ -60,13 +60,15 @@ const Projects = () => {
                   alt={project.imageAlt}
                   loading={index < 2 && activeFilter === "All" ? "eager" : "lazy"}
                   decoding="async"
-                />}
+                />
+                <span className={styles.previewAction}>{project.liveUrl ? "Explore live website ↗" : "Explore project ↗"}</span>
+                </a>
                 <div className={styles.mediaTopline}>
                   <span>{project.category}</span>
                   <span>{project.year}</span>
                 </div>
                 {project.confidential ? (
-                  <span className={styles.confidential}>Architecture illustration · no confidential UI</span>
+                  <span className={styles.confidential}>Public login preview · internal data stays private</span>
                 ) : null}
               </div>
 

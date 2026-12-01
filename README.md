@@ -67,7 +67,7 @@ npm audit --omit=dev # production dependency audit
 - Resume-backed content: `src/data/experience.ts`, `src/data/skills.ts`, and `src/data/projects.ts`
 - Architecture rules: `src/lib/architecture.ts`
 
-Professional work is represented with abstract system diagrams so confidential interfaces and data are not exposed. Claims and dates should be updated from the source résumé rather than estimated.
+Professional work is represented with abstract system diagrams so confidential interfaces and data are not exposed. Claims and dates should be updated from the source Resume rather than estimated.
 
 ## Deployment
 
@@ -75,7 +75,7 @@ Professional work is represented with abstract system diagrams so confidential i
 2. Add the three `VITE_EMAILJS_*` environment variables for Production and Preview.
 3. Configure the production domain as an allowed EmailJS origin.
 4. Deploy. `vercel.json` applies the CSP, HSTS, frame, MIME, referrer, opener, and permissions headers.
-5. Confirm the canonical URL, sitemap, résumé download, contact delivery, and social preview after deployment.
+5. Confirm the canonical URL, sitemap, Resume download, contact delivery, and social preview after deployment.
 
 The Content Security Policy currently permits same-origin assets and EmailJS API requests. If another external service is added, update the narrowest relevant directive rather than widening the default policy.
 

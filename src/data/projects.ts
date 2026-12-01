@@ -32,10 +32,10 @@ export const projects: Project[] = [
     outcome:
       "Supported production commerce workflows while resolving Apache, Cloudflare, CSRF, caching and session-related incidents.",
     stack: ["PHP", "Laravel", "MySQL", "REST APIs", "Webhooks", "Cloudflare"],
-    image: "/projects/powermax-architecture.svg",
-    imageAlt: "Abstract architecture diagram for the Powermax commerce integrations",
+    image: "/projects/powermax-live.webp",
+    imageAlt: "Powermax Fitness public storefront",
     featured: true,
-    confidential: true,
+    confidential: false,
     liveUrl: "https://powermaxfitness.net/",
   },
   {
@@ -51,8 +51,9 @@ export const projects: Project[] = [
     outcome:
       "Delivered an internal CRM foundation for support operations and reliable cross-system event handling.",
     stack: ["Laravel 11", "Inertia.js", "React.js", "MySQL", "Outbox Pattern", "Webhooks"],
-    image: "/projects/powerdesk-architecture.svg",
-    imageAlt: "Abstract architecture diagram for the PowerDesk CRM and Wify TMS integration",
+    image: "/projects/powerdesk-live.webp",
+    imageAlt: "PowerDesk CRM public login screen",
+    liveUrl: "https://crm.powermaxfitness.net/login",
     featured: true,
     confidential: true,
   },
@@ -69,8 +70,8 @@ export const projects: Project[] = [
     outcome:
       "Produced a custom CMS-backed application deployed to cPanel through a Git-based workflow.",
     stack: ["Laravel", "Bootstrap 5", "MySQL", "RBAC", "SMTP", "cPanel"],
-    image: "/projects/brandfuel.svg",
-    imageAlt: "Abstract content-management interface representing the BrandFuel rebuild",
+    image: "/projects/brandfuel-live.webp",
+    imageAlt: "BrandFuel public marketing website",
     liveUrl: "https://brandfuel.co.in/",
   },
   {

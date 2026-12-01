@@ -25,7 +25,7 @@ const ScrollToTop = () => {
           aria-label="Scroll to top"
           className={styles.scrollTop}
         >
-          <span>Top</span>
+          <span aria-hidden="true">↑</span><span>Top</span>
         </button>
       ) : null}
     </>
