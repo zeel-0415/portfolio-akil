@@ -15,6 +15,7 @@ export type Project = {
   featured?: boolean;
   confidential?: boolean;
   github?: string;
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -31,10 +32,11 @@ export const projects: Project[] = [
     outcome:
       "Supported production commerce workflows while resolving Apache, Cloudflare, CSRF, caching and session-related incidents.",
     stack: ["PHP", "Laravel", "MySQL", "REST APIs", "Webhooks", "Cloudflare"],
-    image: "/projects/powermax-architecture.webp",
+    image: "/projects/powermax-architecture.svg",
     imageAlt: "Abstract architecture diagram for the Powermax commerce integrations",
     featured: true,
     confidential: true,
+    liveUrl: "https://powermaxfitness.net/",
   },
   {
     slug: "powerdesk-crm",
@@ -49,7 +51,7 @@ export const projects: Project[] = [
     outcome:
       "Delivered an internal CRM foundation for support operations and reliable cross-system event handling.",
     stack: ["Laravel 11", "Inertia.js", "React.js", "MySQL", "Outbox Pattern", "Webhooks"],
-    image: "/projects/powerdesk-architecture.webp",
+    image: "/projects/powerdesk-architecture.svg",
     imageAlt: "Abstract architecture diagram for the PowerDesk CRM and Wify TMS integration",
     featured: true,
     confidential: true,
@@ -67,8 +69,9 @@ export const projects: Project[] = [
     outcome:
       "Produced a custom CMS-backed application deployed to cPanel through a Git-based workflow.",
     stack: ["Laravel", "Bootstrap 5", "MySQL", "RBAC", "SMTP", "cPanel"],
-    image: "/projects/brandfuel.webp",
+    image: "/projects/brandfuel.svg",
     imageAlt: "Abstract content-management interface representing the BrandFuel rebuild",
+    liveUrl: "https://brandfuel.co.in/",
   },
   {
     slug: "codevisor",
@@ -110,7 +113,7 @@ export const projects: Project[] = [
     approach: "Built a physics-informed AI platform as an entry for the ISRO Bharatiya Antariksh Hackathon 2026.",
     outcome: "Applied AI/ML fundamentals to a scientific problem in a hackathon setting.",
     stack: ["Python", "AI / ML", "Physics-informed Modeling"],
-    image: "/projects/celestiq.webp",
+    image: "/projects/celestiq.svg",
     imageAlt: "Abstract visualization of orbital data for the Celestiq project",
   },
 ];

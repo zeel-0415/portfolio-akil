@@ -1,0 +1,5 @@
+.diagram { display:block; width:100%; height:auto; padding:var(--space-1); background:var(--color-surface); }
+.diagram text { fill:var(--color-ink); font-family:var(--font-body); font-size:var(--font-size-small); }
+.connection { fill:none; stroke:var(--color-line-strong); stroke-width:1.5; }
+.node,.core { fill:var(--color-bg); stroke:var(--color-line-strong); stroke-width:1.5; }
+.core { stroke:var(--color-accent); }

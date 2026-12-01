@@ -1,19 +1,20 @@
 import { useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
+import { FaGithub, FaGlobe } from "react-icons/fa6";
 import { projects } from "../data/projects";
 import type { ProjectCategory } from "../data/projects";
 import styles from "./Projects.module.css";
+import ProjectDiagram from "./ProjectDiagram";
 
 type ProjectFilter = "All" | ProjectCategory;
 
 const filters: ProjectFilter[] = ["All", "Professional", "Full Stack", "AI / ML"];
+const hasDiagram = (slug: string) => ["powermax-commerce", "powerdesk-crm", "brandfuel", "celestiq"].includes(slug);
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState<ProjectFilter>("All");
   const visibleProjects = useMemo(
     () => projects.filter((project) => activeFilter === "All" || project.category === activeFilter),
-    [activeFilter]
+    [activeFilter],
   );
 
   return (
@@ -46,16 +47,12 @@ const Projects = () => {
 
         <div className={styles.grid}>
           {visibleProjects.map((project, index) => (
-            <motion.article
+            <article
               key={project.slug}
-              className={`${styles.card} ${project.featured ? styles.featured : ""}`}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.42, delay: Math.min(index * 0.06, 0.18) }}
+              className={styles.card}
             >
               <div className={styles.media}>
-                <img
+                {hasDiagram(project.slug) ? <ProjectDiagram slug={project.slug} label={project.imageAlt} /> : <img
                   src={project.image}
                   width="1600"
                   height="900"
@@ -63,7 +60,7 @@ const Projects = () => {
                   alt={project.imageAlt}
                   loading={index < 2 && activeFilter === "All" ? "eager" : "lazy"}
                   decoding="async"
-                />
+                />}
                 <div className={styles.mediaTopline}>
                   <span>{project.category}</span>
                   <span>{project.year}</span>
@@ -75,11 +72,8 @@ const Projects = () => {
 
               <div className={styles.content}>
                 <div className={styles.titleRow}>
-                  <div>
-                    <p>{project.context}</p>
-                    <h3>{project.title}</h3>
-                  </div>
-                  <span className={styles.projectNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <p>{project.context}</p>
+                  <h3>{project.title}</h3>
                 </div>
 
                 <dl className={styles.caseStudy}>
@@ -103,17 +97,24 @@ const Projects = () => {
                   ))}
                 </ul>
 
-                {project.github ? (
+                {project.liveUrl || project.github ? (
                   <div className={styles.links}>
-                    <a href={project.github} target="_blank" rel="noreferrer">
-                      <FaGithub aria-hidden="true" />
-                      View repository
-                      <FaArrowUpRightFromSquare aria-hidden="true" />
-                    </a>
+                    {project.liveUrl ? (
+                      <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                        <FaGlobe aria-hidden="true" />
+                        Visit live website
+                      </a>
+                    ) : null}
+                    {project.github ? (
+                      <a href={project.github} target="_blank" rel="noreferrer">
+                        <FaGithub aria-hidden="true" />
+                        View repository
+                      </a>
+                    ) : null}
                   </div>
                 ) : null}
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

@@ -1,20 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900"><stop stop-color="#08111f"/><stop offset="1" stop-color="#071a21"/></linearGradient><linearGradient id="accent"><stop stop-color="#39d0ff"/><stop offset="1" stop-color="#68f2d5"/></linearGradient></defs>
-  <rect width="1600" height="900" fill="url(#bg)"/>
-  <text x="110" y="105" fill="#68f2d5" font-family="monospace" font-size="22" letter-spacing="4">CUSTOM CMS / LARAVEL REBUILD</text>
-  <text x="110" y="172" fill="#f7fbff" font-family="Arial,sans-serif" font-size="52" font-weight="700">BrandFuel</text>
-  <text x="110" y="218" fill="#94aac9" font-family="Arial,sans-serif" font-size="24">Content operations without the WordPress dependency</text>
-  <rect x="110" y="285" width="1380" height="500" rx="34" fill="#0c1829" stroke="#345976"/>
-  <rect x="110" y="285" width="270" height="500" rx="34" fill="#0e2033"/>
-  <g font-family="Arial,sans-serif">
-    <circle cx="175" cy="350" r="22" fill="url(#accent)"/><text x="215" y="360" fill="#f7fbff" font-size="26" font-weight="700">BFM Admin</text>
-    <g fill="#92a9c8" font-size="21"><text x="165" y="445">Dashboard</text><text x="165" y="505">Blogs</text><text x="165" y="565">Services</text><text x="165" y="625">FAQs</text><text x="165" y="685">Media</text></g>
-    <rect x="430" y="340" width="470" height="170" rx="22" fill="#101f32" stroke="#355d7b"/>
-    <text x="470" y="395" fill="#68f2d5" font-size="18" letter-spacing="2">CONTENT WORKFLOW</text><text x="470" y="445" fill="#f7fbff" font-size="31" font-weight="700">Structured publishing</text><text x="470" y="480" fill="#91a9c8" font-size="19">Rich text · Images · FAQs · Services</text>
-    <rect x="940" y="340" width="490" height="170" rx="22" fill="#101f32" stroke="#355d7b"/>
-    <text x="980" y="395" fill="#68f2d5" font-size="18" letter-spacing="2">ACCESS &amp; DELIVERY</text><text x="980" y="445" fill="#f7fbff" font-size="31" font-weight="700">Roles to deployment</text><text x="980" y="480" fill="#91a9c8" font-size="19">Permissions · SMTP reset · Git · cPanel</text>
-    <rect x="430" y="555" width="1000" height="160" rx="22" fill="#091521" stroke="#355d7b"/>
-    <text x="470" y="610" fill="#f7fbff" font-size="30" font-weight="700">Laravel · Bootstrap 5 · MySQL</text>
-    <text x="470" y="657" fill="#91a9c8" font-size="21">A purpose-built marketing application with an integrated admin CMS.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 720 405" role="img" aria-labelledby="title description">
+  <title id="title">BrandFuel content management system</title>
+  <desc id="description">A readable editorial diagram of the BrandFuel Laravel CMS publishing workflow.</desc>
+  <rect width="720" height="405" fill="#FBF8F2"/>
+  <text x="32" y="40" fill="#C43D25" font-family="JetBrains Mono, monospace" font-size="18">CUSTOM CMS · LARAVEL REBUILD</text>
+  <text x="32" y="78" fill="#1A1714" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600">BrandFuel</text>
+  <text x="32" y="106" fill="#6B645B" font-family="Instrument Sans, Arial, sans-serif" font-size="18">Content operations without the WordPress dependency</text>
+  <rect x="32" y="138" width="656" height="226" rx="10" fill="#FFFDF8" stroke="#D9D1C3" stroke-width="1.5"/>
+  <g font-family="Instrument Sans, Arial, sans-serif">
+    <path d="M190 138v226" fill="none" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="56" y="178" fill="#1A1714" font-size="21" font-weight="700">BFM Admin</text>
+    <g fill="#6B645B" font-size="18">
+      <text x="56" y="218">Dashboard</text><text x="56" y="252">Blogs</text><text x="56" y="286">Services</text><text x="56" y="320">FAQs · Media</text>
+    </g>
+    <rect x="218" y="170" width="208" height="92" rx="8" fill="#F4EFE6" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="238" y="207" fill="#1A1714" font-size="20" font-weight="700">Structured publishing</text>
+    <text x="238" y="239" fill="#6B645B" font-size="18">Rich text · Images · FAQs</text>
+    <rect x="452" y="170" width="208" height="92" rx="8" fill="#F4EFE6" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="472" y="207" fill="#1A1714" font-size="20" font-weight="700">Access &amp; delivery</text>
+    <text x="472" y="239" fill="#6B645B" font-size="18">Roles · SMTP · cPanel</text>
+    <rect x="218" y="286" width="442" height="50" rx="8" fill="#FFFDF8" stroke="#C43D25" stroke-width="1.5"/>
+    <text x="439" y="318" fill="#1A1714" text-anchor="middle" font-size="19" font-weight="700">Laravel · Bootstrap 5 · MySQL</text>
   </g>
 </svg>

@@ -1,10 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <defs><radialGradient id="space"><stop stop-color="#102a43"/><stop offset=".55" stop-color="#081421"/><stop offset="1" stop-color="#040810"/></radialGradient><radialGradient id="planet"><stop stop-color="#68f2d5"/><stop offset=".5" stop-color="#2495b9"/><stop offset="1" stop-color="#0b3654"/></radialGradient></defs>
-  <rect width="1600" height="900" fill="url(#space)"/>
-  <g fill="#dffaff"><circle cx="180" cy="180" r="3"/><circle cx="340" cy="610" r="2"/><circle cx="1370" cy="160" r="3"/><circle cx="1250" cy="720" r="2"/><circle cx="710" cy="130" r="2"/><circle cx="1040" cy="300" r="2"/></g>
-  <text x="110" y="110" fill="#68f2d5" font-family="monospace" font-size="22" letter-spacing="4">PHYSICS-INFORMED AI / EXOPLANET DETECTION</text>
-  <text x="110" y="178" fill="#f7fbff" font-family="Arial,sans-serif" font-size="54" font-weight="700">Celestiq</text>
-  <text x="110" y="224" fill="#94aac9" font-family="Arial,sans-serif" font-size="24">ISRO Bharatiya Antariksh Hackathon 2026</text>
-  <g transform="translate(1015 480)"><ellipse rx="380" ry="150" fill="none" stroke="#39d0ff" stroke-opacity=".32" stroke-width="3" transform="rotate(-18)"/><ellipse rx="285" ry="105" fill="none" stroke="#68f2d5" stroke-opacity=".25" stroke-width="2" transform="rotate(26)"/><circle r="145" fill="url(#planet)"/><circle cx="-280" cy="89" r="26" fill="#ffbd59"/><circle cx="225" cy="-108" r="16" fill="#68f2d5"/></g>
-  <g font-family="Arial,sans-serif"><rect x="110" y="355" width="520" height="300" rx="30" fill="#0b1828" fill-opacity=".88" stroke="#355d7c"/><text x="155" y="420" fill="#68f2d5" font-size="18" letter-spacing="3">SIGNAL PIPELINE</text><text x="155" y="480" fill="#f7fbff" font-size="34" font-weight="700">Physics meets model inference</text><text x="155" y="535" fill="#9bb0cd" font-size="21">Scientific inputs</text><text x="155" y="578" fill="#9bb0cd" font-size="21">Physics-informed learning</text><text x="155" y="621" fill="#9bb0cd" font-size="21">Exoplanet candidate analysis</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 720 405" role="img" aria-labelledby="title description">
+  <title id="title">Celestiq exoplanet analysis concept</title>
+  <desc id="description">A physics-informed signal pipeline and simplified orbital illustration.</desc>
+  <rect width="720" height="405" fill="#FBF8F2"/>
+  <text x="32" y="40" fill="#C43D25" font-family="JetBrains Mono, monospace" font-size="18">PHYSICS-INFORMED AI</text>
+  <text x="32" y="78" fill="#1A1714" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600">Celestiq</text>
+  <text x="32" y="106" fill="#6B645B" font-family="Instrument Sans, Arial, sans-serif" font-size="18">ISRO Bharatiya Antariksh Hackathon 2026</text>
+  <g font-family="Instrument Sans, Arial, sans-serif">
+    <rect x="32" y="150" width="300" height="190" rx="10" fill="#FFFDF8" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="56" y="194" fill="#C43D25" font-family="JetBrains Mono, monospace" font-size="18">SIGNAL PIPELINE</text>
+    <text x="56" y="238" fill="#1A1714" font-size="21" font-weight="700">Physics meets inference</text>
+    <text x="56" y="276" fill="#6B645B" font-size="18">Scientific inputs</text>
+    <text x="56" y="307" fill="#6B645B" font-size="18">Modeling · Candidate analysis</text>
+  </g>
+  <g transform="translate(524 245)" fill="none" stroke-width="1.5">
+    <ellipse rx="150" ry="64" stroke="#8D8376" transform="rotate(-18)"/>
+    <ellipse rx="115" ry="48" stroke="#D9D1C3" transform="rotate(24)"/>
+    <circle r="55" fill="#C43D25" stroke="#C43D25"/>
+    <circle cx="-112" cy="36" r="10" fill="#1A1714" stroke="#1A1714"/>
+    <circle cx="95" cy="-42" r="7" fill="#6B645B" stroke="#6B645B"/>
+  </g>
 </svg>

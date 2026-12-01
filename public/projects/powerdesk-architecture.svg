@@ -1,33 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1600" y2="900"><stop stop-color="#07101d"/><stop offset=".55" stop-color="#0c182a"/><stop offset="1" stop-color="#07141a"/></linearGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39d0ff"/><stop offset="1" stop-color="#68f2d5"/></linearGradient>
-  </defs>
-  <rect width="1600" height="900" fill="url(#bg)"/>
-  <g opacity=".12" stroke="#8ab2d5"><path d="M0 160h1600M0 740h1600M160 0v900M1440 0v900"/></g>
-  <text x="115" y="112" fill="#68f2d5" font-family="monospace" font-size="22" letter-spacing="4">INTERNAL CRM / EVENT FLOW</text>
-  <text x="115" y="177" fill="#f7fbff" font-family="Arial,sans-serif" font-size="52" font-weight="700">PowerDesk</text>
-  <text x="115" y="221" fill="#96abc8" font-family="Arial,sans-serif" font-size="24">Laravel 11 + Inertia React · abstract system illustration</text>
-  <g fill="none" stroke="#3d6889" stroke-width="3"><path d="M430 455h165"/><path d="M1005 455h165"/><path d="M800 570v95"/></g>
-  <g font-family="Arial,sans-serif">
-    <rect x="105" y="335" width="325" height="240" rx="30" fill="#0e1e32" stroke="#426c91"/>
-    <text x="145" y="395" fill="#68f2d5" font-size="18" letter-spacing="3">INTERFACE</text>
-    <text x="145" y="448" fill="#f7fbff" font-size="34" font-weight="700">Support workspace</text>
-    <text x="145" y="493" fill="#91a9c8" font-size="22">React.js · Inertia.js</text>
-    <text x="145" y="530" fill="#91a9c8" font-size="22">Customer service workflows</text>
-    <rect x="595" y="310" width="410" height="290" rx="38" fill="#0d1d30" stroke="url(#accent)" stroke-width="3"/>
-    <text x="800" y="395" fill="#f7fbff" text-anchor="middle" font-size="40" font-weight="700">Laravel 11</text>
-    <text x="800" y="443" fill="#68f2d5" text-anchor="middle" font-size="22">CRM domain &amp; application logic</text>
-    <rect x="665" y="490" width="270" height="58" rx="14" fill="#07131f" stroke="#355d7c"/>
-    <text x="800" y="527" fill="#c7dcf2" text-anchor="middle" font-size="19">Outbox event table</text>
-    <rect x="1170" y="335" width="325" height="240" rx="30" fill="#0e1e32" stroke="#426c91"/>
-    <text x="1210" y="395" fill="#68f2d5" font-size="18" letter-spacing="3">SERVICE SYSTEM</text>
-    <text x="1210" y="448" fill="#f7fbff" font-size="34" font-weight="700">Wify TMS</text>
-    <text x="1210" y="493" fill="#91a9c8" font-size="22">Webhook receiver</text>
-    <text x="1210" y="530" fill="#91a9c8" font-size="22">Reliable event delivery</text>
-    <rect x="640" y="665" width="320" height="112" rx="22" fill="#0e1e32" stroke="#426c91"/>
-    <text x="800" y="720" fill="#f7fbff" text-anchor="middle" font-size="27" font-weight="700">MySQL persistence</text>
-    <text x="800" y="753" fill="#91a9c8" text-anchor="middle" font-size="18">CRM records · event state</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 720 405" role="img" aria-labelledby="title description">
+  <title id="title">PowerDesk CRM event flow</title>
+  <desc id="description">A support workspace connects to a Laravel application and Wify TMS through reliable event delivery.</desc>
+  <rect width="720" height="405" fill="#FBF8F2"/>
+  <text x="32" y="40" fill="#C43D25" font-family="JetBrains Mono, monospace" font-size="18">INTERNAL CRM · EVENT FLOW</text>
+  <text x="32" y="78" fill="#1A1714" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="600">PowerDesk</text>
+  <text x="32" y="106" fill="#6B645B" font-family="Instrument Sans, Arial, sans-serif" font-size="18">Laravel 11 + Inertia React · abstract system illustration</text>
+  <g fill="none" stroke="#8D8376" stroke-width="1.5">
+    <path d="M220 218h50M450 218h50M360 286v32"/>
   </g>
-  <g fill="#39d0ff"><circle cx="510" cy="455" r="8"/><circle cx="1090" cy="455" r="8"/><circle cx="800" cy="635" r="8"/></g>
+  <g font-family="Instrument Sans, Arial, sans-serif">
+    <rect x="34" y="158" width="186" height="120" rx="10" fill="#FFFDF8" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="52" y="199" fill="#1A1714" font-size="21" font-weight="700">Support workspace</text>
+    <text x="52" y="232" fill="#6B645B" font-size="18">React · Inertia</text>
+    <text x="52" y="258" fill="#6B645B" font-size="18">Service workflows</text>
+    <rect x="270" y="144" width="180" height="148" rx="10" fill="#FFFDF8" stroke="#C43D25" stroke-width="1.5"/>
+    <text x="360" y="190" fill="#1A1714" text-anchor="middle" font-size="22" font-weight="700">Laravel 11</text>
+    <text x="360" y="224" fill="#6B645B" text-anchor="middle" font-size="18">CRM application</text>
+    <rect x="296" y="244" width="128" height="30" rx="6" fill="#F4EFE6" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="360" y="265" fill="#1A1714" text-anchor="middle" font-size="18">Outbox events</text>
+    <rect x="500" y="158" width="186" height="120" rx="10" fill="#FFFDF8" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="518" y="199" fill="#1A1714" font-size="21" font-weight="700">Wify TMS</text>
+    <text x="518" y="232" fill="#6B645B" font-size="18">Webhook receiver</text>
+    <text x="518" y="258" fill="#6B645B" font-size="18">Reliable delivery</text>
+    <rect x="270" y="318" width="180" height="55" rx="10" fill="#FFFDF8" stroke="#D9D1C3" stroke-width="1.5"/>
+    <text x="360" y="352" fill="#1A1714" text-anchor="middle" font-size="19" font-weight="700">MySQL persistence</text>
+  </g>
+  <g fill="#C43D25"><circle cx="245" cy="218" r="4"/><circle cx="475" cy="218" r="4"/><circle cx="360" cy="305" r="4"/></g>
 </svg>
