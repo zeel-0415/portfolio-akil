@@ -6,7 +6,7 @@
 .heading p { color:var(--color-muted); }
 .entry { display:grid; grid-template-columns:13rem minmax(0,1fr); gap:var(--space-5); padding:var(--space-5) 0; border-top:1px solid var(--color-line); }
 .meta { display:flex; flex-direction:column; gap:var(--space-1); color:var(--color-muted); font-size:var(--font-size-small); }
-.meta time { font-family:var(--font-code); font-size:var(--font-size-meta); }
+.meta time { font-family:var(--font-body); font-size:var(--font-size-meta); }
 .card h3 { font-size:var(--font-size-h3); }
 .employmentType,.focus { color:var(--color-muted); font-size:var(--font-size-small); }
 .company { margin-top:var(--space-1); font-weight:650; }

@@ -15,11 +15,11 @@ export default function WorkPreview() {
     <div className={styles.tabs} aria-label="Explore my work">
       {work.map((project, index) => <button key={project.name} type="button" aria-pressed={index === selected} onClick={() => setSelected(index)}>{project.name}</button>)}
     </div>
-    <a className={styles.browser} href={item.url} target="_blank" rel="noreferrer" aria-label={"Open " + item.name + " website"}>
-      <div className={styles.chrome}><span aria-hidden="true">● ● ●</span><span>{new URL(item.url).hostname}</span><span aria-hidden="true">↗</span></div>
+    <div className={styles.browser}>
+      <div className={styles.chrome}><span aria-hidden="true">● ● ●</span><span>{new URL(item.url).hostname}</span><span>Preview</span></div>
       <img src={item.image} alt={item.name + " public website preview"} width="1440" height="1000" />
-      <span className={styles.open}>Explore live website ↗</span>
-    </a>
+    </div>
+    <a className={styles.open} href={item.url} target="_blank" rel="noreferrer" aria-label={"Open " + item.name + " website"}>Visit website <span aria-hidden="true">↗</span></a>
     <div className={styles.caption} aria-live="polite"><span>{item.type}</span><h2>{item.name}</h2><p>{item.detail}</p><small>{item.stack}</small></div>
     <div className={styles.bottom}><span>Explore the work. See the thinking.</span><button type="button" aria-label="Next project" onClick={() => setSelected((selected + 1) % work.length)}>→</button></div>
   </div>;

@@ -11,6 +11,6 @@ describe("Interactive home preview", () => {
     await user.click(screen.getByRole("button", { name: "PowerDesk" }));
     expect(screen.getByRole("link", { name: "Open PowerDesk website" })).toHaveAttribute("href", "https://crm.powermaxfitness.net/login");
     expect(screen.getByAltText("PowerDesk public website preview")).toBeInTheDocument();
-    expect(document.querySelector("canvas")).not.toBeInTheDocument();
+    expect(screen.getByAltText("PowerDesk public website preview").closest("a")).toBeNull();
   });
 });

@@ -1,21 +1,21 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
-  /* Paper and ink palette */
-  --color-bg: #f4efe6;
-  --color-surface: #fbf8f2;
-  --color-surface-strong: #fffdf8;
-  --color-ink: #1a1714;
-  --color-muted: #6b645b;
-  --color-line: #d9d1c3;
-  --color-line-strong: #8d8376;
-  --color-accent: #c43d25;
-  --color-on-accent: #fffdf8;
-  --color-focus-soft: #f0c8bd;
+  /* Charcoal surfaces, restrained copper accents */
+  --color-bg: #111315;
+  --color-surface: #191c20;
+  --color-surface-strong: #22262b;
+  --color-ink: #edf0f2;
+  --color-muted: #adb4bc;
+  --color-line: #30363d;
+  --color-line-strong: #727d89;
+  --color-accent: #edab78;
+  --color-on-accent: #111315;
+  --color-focus-soft: #543f30;
   --color-photo-tint: rgb(196 61 37 / 14%);
-  --color-selection: #ecd3ca;
-  --color-error: #9f2f1d;
-  --color-success: #3f5f42;
+  --color-selection: #594331;
+  --color-error: #ff9a8a;
+  --color-success: #a8c5a5;
   --color-primary: var(--color-bg);
   --color-secondary: var(--color-surface);
   --color-text: var(--color-ink);
@@ -23,26 +23,26 @@
   --color-border: var(--color-line);
 
   /* Typography */
-  --font-heading: "Fraunces Variable", Fraunces, Georgia, serif;
+  --font-heading: var(--font-body);
   --font-body: "Instrument Sans Variable", "Instrument Sans", Arial, sans-serif;
-  --font-code: "JetBrains Mono Variable", "JetBrains Mono", monospace;
+  --font-code: var(--font-body);
   --font-family: var(--font-body);
   --font-family-code: var(--font-code);
-  --font-size-base: 1.0625rem;
-  --font-size-h1: clamp(2.4rem, 5vw, 4rem);
-  --font-size-h2: clamp(2.1rem, 4vw, 3.25rem);
-  --font-size-h3: clamp(1.35rem, 2.5vw, 1.75rem);
+  --font-size-base: 1rem;
+  --font-size-h1: clamp(2.25rem, 4.2vw, 3.5rem);
+  --font-size-h2: clamp(1.75rem, 3vw, 2.25rem);
+  --font-size-h3: clamp(1.125rem, 2vw, 1.375rem);
   --font-size-body: 1rem;
   --font-size-small: 0.875rem;
-  --font-size-meta: 0.75rem;
+  --font-size-meta: 0.8125rem;
   --font-weight-regular: 400;
   --font-weight-medium: 560;
   --font-weight-semibold: 650;
   --font-weight-bold: 700;
   --line-body: 1.65;
-  --line-tight: 1.1;
+  --line-tight: 1.2;
   --tracking-heading: -0.02em;
-  --tracking-label: 0.04em;
+  --tracking-label: 0.015em;
 
   /* 8px spacing grid */
   --space-1: 0.5rem;
@@ -55,8 +55,8 @@
   --space-10: 5rem;
   --space-12: 6rem;
   --space-15: 7.5rem;
-  --section-space: clamp(var(--space-12), 10vw, var(--space-15));
-  --content-width: 67.5rem;
+  --section-space: clamp(var(--space-8), 8vw, var(--space-12));
+  --content-width: 72rem;
   --text-width: 68ch;
 
   /* Shape and motion */
@@ -68,55 +68,17 @@
   --transition-reveal: 300ms ease-out;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --color-bg: #14110f;
-    --color-surface: #1d1915;
-    --color-surface-strong: #251f1a;
-    --color-ink: #f1ebe0;
-    --color-muted: #a39a8c;
-    --color-line: #322c25;
-    --color-line-strong: #766b5e;
-    --color-accent: #f06a50;
-    --color-on-accent: #14110f;
-    --color-focus-soft: #6e3428;
-    --color-photo-tint: rgb(240 106 80 / 12%);
-    --color-selection: #5b2d24;
-    --color-error: #ff8a73;
-    --color-success: #a8c5a5;
-  }
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --color-bg: #14110f;
-  --color-surface: #1d1915;
-  --color-surface-strong: #251f1a;
-  --color-ink: #f1ebe0;
-  --color-muted: #a39a8c;
-  --color-line: #322c25;
-  --color-line-strong: #766b5e;
-  --color-accent: #f06a50;
-  --color-on-accent: #14110f;
-  --color-focus-soft: #6e3428;
-  --color-photo-tint: rgb(240 106 80 / 12%);
-  --color-selection: #5b2d24;
-  --color-error: #ff8a73;
-  --color-success: #a8c5a5;
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
-  --color-bg: #f4efe6;
-  --color-surface: #fbf8f2;
-  --color-surface-strong: #fffdf8;
-  --color-ink: #1a1714;
-  --color-muted: #6b645b;
-  --color-line: #d9d1c3;
-  --color-line-strong: #8d8376;
-  --color-accent: #c43d25;
-  --color-on-accent: #fffdf8;
+  --color-bg: #eef1f4;
+  --color-surface: #f8fafb;
+  --color-surface-strong: #ffffff;
+  --color-ink: #1b222a;
+  --color-muted: #56616d;
+  --color-line: #d2d9e0;
+  --color-line-strong: #7c8793;
+  --color-accent: #934414;
+  --color-on-accent: #ffffff;
   --color-focus-soft: #f0c8bd;
   --color-photo-tint: rgb(196 61 37 / 14%);
   --color-selection: #ecd3ca;
@@ -229,7 +191,8 @@ h6 {
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-heading);
-  font-weight: 600;
+  font-weight: 650;
+  line-height: var(--line-tight);
   letter-spacing: var(--tracking-heading);
 }
 
@@ -291,7 +254,7 @@ select:focus-visible,
 }
 
 section[id] {
-  scroll-margin-top: var(--space-6);
+  scroll-margin-top: var(--space-12);
 }
 
 .container {

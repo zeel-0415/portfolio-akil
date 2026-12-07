@@ -11,13 +11,10 @@ const navigation = [
 
 type Theme = "light" | "dark";
 
-const getSystemTheme = (): Theme =>
-  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<Theme>("dark");
   const [activeSection, setActiveSection] = useState("home");
 
   useEffect(() => {
@@ -28,20 +25,12 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
     let savedTheme: string | null = null;
     try { savedTheme = window.localStorage.getItem("portfolio-theme"); } catch { /* Storage may be blocked. */ }
     const manualTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
 
-    if (manualTheme) document.documentElement.dataset.theme = manualTheme;
-    setTheme(manualTheme ?? getSystemTheme());
-
-    const syncSystemTheme = () => {
-      if (!document.documentElement.dataset.theme) setTheme(getSystemTheme());
-    };
-
-    media.addEventListener("change", syncSystemTheme);
-    return () => media.removeEventListener("change", syncSystemTheme);
+    document.documentElement.dataset.theme = manualTheme ?? "dark";
+    setTheme(manualTheme ?? "dark");
   }, []);
 
   useEffect(() => {

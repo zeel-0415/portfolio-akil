@@ -50,8 +50,8 @@ const Projects = () => {
               className={styles.card}
             >
               <div className={styles.media}>
-                <div className={styles.browserBar}><span aria-hidden="true">● ● ●</span><span>{project.liveUrl ? new URL(project.liveUrl).hostname : project.title}</span><span aria-hidden="true">↗</span></div>
-                <a href={project.liveUrl ?? project.github ?? project.image} target="_blank" rel="noreferrer" className={styles.previewLink} aria-label={"Open " + project.title}>
+                <div className={styles.browserBar}><span aria-hidden="true">● ● ●</span><span>{project.liveUrl ? new URL(project.liveUrl).hostname : project.title}</span><span>Preview</span></div>
+                <div className={styles.preview}>
                 <img
                   src={project.image}
                   width="1600"
@@ -61,8 +61,7 @@ const Projects = () => {
                   loading={index < 2 && activeFilter === "All" ? "eager" : "lazy"}
                   decoding="async"
                 />
-                <span className={styles.previewAction}>{project.liveUrl ? "Explore live website ↗" : "Explore project ↗"}</span>
-                </a>
+                </div>
                 <div className={styles.mediaTopline}>
                   <span>{project.category}</span>
                   <span>{project.year}</span>
