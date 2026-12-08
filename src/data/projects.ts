@@ -12,6 +12,8 @@ export type Project = {
   stack: string[];
   image: string;
   imageAlt: string;
+  imageWidth?: number;
+  imageHeight?: number;
   featured?: boolean;
   confidential?: boolean;
   github?: string;
@@ -85,7 +87,9 @@ export const projects: Project[] = [
       "Combined AST and NLP analysis in a Python, TensorFlow and Flask service with a React.js frontend for real-time analysis.",
     outcome: "Built a working full-stack project that connects machine-learning analysis to a browser interface.",
     stack: ["Python", "TensorFlow", "Flask", "React.js", "AST", "NLP"],
-    image: "/projects/codevisor.webp",
+    image: "/projects/codevisor.png",
+    imageWidth: 413,
+    imageHeight: 544,
     imageAlt: "CodeVisor code-analysis interface",
     github: "https://github.com/zeel-0415/CodeVisor",
   },

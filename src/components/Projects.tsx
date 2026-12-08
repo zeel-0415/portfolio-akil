@@ -54,9 +54,9 @@ const Projects = () => {
                 <div className={styles.preview}>
                 <img
                   src={project.image}
-                  width="1600"
-                  height="900"
-                  className={styles.image}
+                  width={project.imageWidth ?? (project.liveUrl ? 1440 : 1600)}
+                  height={project.imageHeight ?? (project.liveUrl ? 1000 : 900)}
+                  className={`${styles.image} ${project.slug === "codevisor" ? styles.portraitImage : ""}`}
                   alt={project.imageAlt}
                   loading={index < 2 && activeFilter === "All" ? "eager" : "lazy"}
                   decoding="async"
